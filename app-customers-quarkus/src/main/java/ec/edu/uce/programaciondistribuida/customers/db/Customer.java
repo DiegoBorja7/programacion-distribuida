@@ -1,0 +1,21 @@
+package ec.edu.uce.programaciondistribuida.customers.db;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@Entity
+@Table(name = "customers")
+@Getter
+@Setter
+@ToString
+public class Customer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String name;
+    private String email;
+    private Integer version;
+}
