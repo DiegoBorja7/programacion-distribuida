@@ -9,7 +9,8 @@ import java.util.List;
 @Path("/autores")
 @Produces("application/json")
 @Consumes("application/json")
-@RegisterRestClient(configKey = "AuthorRestClient")
+//@RegisterRestClient(configKey = "AuthorRestClient")
+@RegisterRestClient(baseUri = "stork://authors-api")
 public interface AuthorRestClient {
 //    @GET
 //    List<Author> getAllAuthors();

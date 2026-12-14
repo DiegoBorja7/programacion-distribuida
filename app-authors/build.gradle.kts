@@ -31,6 +31,10 @@ dependencies {
     //Control de cambios DB
     implementation("io.quarkus:quarkus-flyway")
     runtimeOnly("org.flywaydb:flyway-database-postgresql")
+
+    //Service discovery
+    implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+    implementation("io.quarkus:quarkus-smallrye-health")
 }
 
 java {

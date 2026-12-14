@@ -1,5 +1,10 @@
 package ec.edu.uce.programaciondistribuida.autors.rest;
 
+import io.vertx.core.Vertx;
+import io.vertx.ext.consul.ConsulClient;
+import io.vertx.ext.consul.ConsulClientOptions;
+import io.vertx.ext.consul.Service;
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
@@ -12,7 +17,10 @@ import org.jboss.logging.Logger;
 public class TestConfigRest {
     private static final Logger LOG = Logger.getLogger(TestConfigRest.class);
 
-    @ConfigProperty(name = "app.name")
+    @Inject
+    Vertx vertx;
+
+    @ConfigProperty(name = "app.title")
     String appName;
 
     @ConfigProperty(name = "app.version")
@@ -37,5 +45,28 @@ public class TestConfigRest {
         return "Sí corre: " + appName
                 + " - Versión: " + appVersion
                 + " - Puerto: " + quarkusHttpPort;
+    }
+
+    @GET
+    @Path("/test2")
+    public String test2() {
+        ConsulClientOptions options = new ConsulClientOptions()
+                .setHost("localhost")
+                .setPort(8500);
+
+        ConsulClient client = ConsulClient.create(vertx, options);
+        var response = client.catalogServiceNodes("app-authors");
+        response.onComplete(ar -> {
+            if (ar.succeeded()) {
+                System.out.println(ar.result().getList().size() + " nodos encontrados para el servicio 'app-authors'");
+                for (Service service : ar.result().getList()) {
+                    System.out.println("Nodo: " + service.getNode() + ", Dirección: " + service.getAddress() + ", Puerto: " + service.getPort());
+                }
+            } else {
+                System.out.println("Error al obtener los nodos del servicio 'app-authors': " + ar.cause().getMessage());
+            }
+        });
+
+        return "Consulta de nodos del servicio 'app-authors' iniciada. Revisa los logs para ver los resultados.";
     }
 }
