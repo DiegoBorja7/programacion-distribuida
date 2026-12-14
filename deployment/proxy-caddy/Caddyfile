@@ -1,0 +1,28 @@
+{
+    auto_https off
+}
+
+:9090 {
+    log {
+        output file caddy-access.log
+        format console
+    }
+
+    handle_path /app-authors/* {
+        reverse_proxy http://localhost:8080 http://localhost:8081 {
+            lb_policy round_robin
+            health_uri /q/health
+            health_interval 10s
+            health_timeout 2s
+        }
+    }
+
+    handle_path /app-books/* {
+        reverse_proxy http://localhost:8070 {
+            lb_policy round_robin
+            health_uri /q/health
+            health_interval 10s
+            health_timeout 2s
+        }
+    }
+}

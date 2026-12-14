@@ -1,0 +1,10 @@
+api:
+  insecure: true
+  dashboard: true
+entryPoints:
+    web:
+        address: ":80"
+    websecure:
+        address: ":443"
+    traefik:
+        address: ":8888"
